@@ -51,12 +51,15 @@ h1, h2, h3, .brand-name, .stat-value, .total-number {
 .brand-mark {
     display: grid;
     width: 42px;
+    height: 42px;
     place-items: center;
-    color: var(--forest-deep);
-    background: var(--lime);
     border-radius: 12px;
-    font-size: 21px;
+    overflow: hidden;
+    background: #10182f;
+    box-shadow: inset 0 0 0 1px #35e5ef55;
 }
+
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; }
 
 .brand-name { font-size: 19px; font-weight: 700; }
 .eyebrow { color: #a9beb4; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
@@ -209,9 +212,11 @@ h1, h2, h3, .brand-name, .stat-value, .total-number {
 <div class="container app-shell py-4 py-lg-5">
     <header class="topbar d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 p-md-4 mb-4">
         <div class="d-flex align-items-center gap-3">
-            <div class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></div>
+            <div class="brand-mark" title="Murphy Games">
+                <img src="assets/branding/murphy-games-icon.png" alt="Murphy Games">
+            </div>
             <div>
-                <div class="eyebrow">KANTO · FIRE RED</div>
+                <div class="eyebrow">MURPHY GAMES · KANTO · FIRE RED</div>
                 <div class="brand-name">EV Studio</div>
             </div>
         </div>
