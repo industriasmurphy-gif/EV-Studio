@@ -1,0 +1,1476 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c35">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://www.wikidex.net; img-src 'self' data: https://images.wikidexcdn.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline'; font-src 'self' data: https://cdn.jsdelivr.net">
+<title>EV Studio | Pokémon</title>
+<link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root {
+    --forest: #183c35;
+    --forest-deep: #102d28;
+    --mint: #e8f2eb;
+    --paper: #f5f7f2;
+    --lime: #d7f36a;
+    --coral: #ed7659;
+    --profile-accent: #d7f36a;
+    --profile-soft: #e8f2eb;
+    --ink: #1c302c;
+    --muted: #74817b;
+    --line: #e3e9e2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: radial-gradient(#dbe5dc 0.8px, transparent 0.8px);
+    background-size: 18px 18px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, .brand-name, .stat-value, .total-number {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app-shell { max-width: 1120px; }
+
+.topbar {
+    color: white;
+    background: var(--forest);
+    border-radius: 8px;
+    box-shadow: 0 16px 38px #183c3520;
+}
+
+.brand-mark {
+    display: grid;
+    width: 42px;
+    place-items: center;
+    color: var(--forest-deep);
+    background: var(--lime);
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.brand-name { font-size: 19px; font-weight: 700; }
+.eyebrow { color: #a9beb4; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+.topbar .btn { --bs-btn-border-radius: 6px; }
+.topbar .btn-outline-light:hover { color: var(--forest); }
+
+.panel {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 8px 26px #183c3508;
+}
+
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.panel-title { margin: 0; font-size: 18px; font-weight: 700; }
+.panel-kicker { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+.form-label { margin-bottom: 6px; color: #52635c; font-size: 12px; font-weight: 700; }
+.form-control, .input-group-text, .form-select { min-height: 44px; border-color: #dfe7df; }
+.form-control:focus, .form-select:focus { border-color: #96b89f; box-shadow: 0 0 0 3px #8fb89d25; }
+.form-text { color: var(--muted); font-size: 11px; }
+
+.profile-panel {
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background: var(--forest);
+    border: 0;
+}
+
+.profile-panel::after {
+    position: absolute;
+    right: -25px;
+    bottom: -72px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid #ffffff18;
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px #ffffff08, 0 0 0 50px #ffffff06;
+    content: "";
+    pointer-events: none;
+}
+
+.profile-content { position: relative; z-index: 1; }
+.profile-panel .form-label { color: #c5d5cd; }
+.profile-panel .form-control { background: #ffffff; }
+.profile-panel .form-text { color: #b9ccc2 !important; }
+.profile-sprite {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    place-items: center;
+    overflow: hidden;
+    background: #ffffff16;
+    border: 1px solid #ffffff26;
+    border-radius: 18px;
+}
+
+.profile-sprite img { width: 72px; height: 72px; image-rendering: pixelated; object-fit: contain; }
+.profile-sprite .bi { color: var(--lime); font-size: 25px; }
+.btn-lime { color: var(--forest-deep); background: var(--lime); border: 0; font-weight: 700; }
+.btn-lime:hover { color: var(--forest-deep); filter: brightness(1.06); }
+.sprite-wrap { width: 48px; min-width: 48px; padding: 2px; justify-content: center; background: #f3f7f2; }
+.sprite-wrap img { width: 42px; height: 42px; image-rendering: pixelated; object-fit: contain; }
+.sprite-wrap .bi { color: #97a69d; font-size: 19px; }
+
+.stat-tile {
+    min-height: 116px;
+    padding: 13px;
+    background: var(--profile-soft);
+    border: 1px solid var(--mint);
+    border-radius: 7px;
+}
+
+.stat-name { color: #697970; font-size: 11px; font-weight: 600; }
+.stat-value { margin-top: 7px; color: var(--forest); font-size: 21px; font-weight: 700; line-height: 1; }
+.stat-value span { color: #97a39a; font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 500; }
+.stat-tip { margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.35; }
+.stat-yield { margin-top: 3px; color: var(--forest); font-size: 10px; font-weight: 700; line-height: 1.35; }
+.stat-yield.muted { color: var(--muted); font-weight: 500; }
+.rules-note { padding: 10px 12px; color: #64736a; background: var(--profile-soft); border-left: 3px solid var(--lime); border-radius: 4px; font-size: 11px; line-height: 1.5; }
+.progress { height: 10px; overflow: visible; background: #e6ece5; border-radius: 99px; }
+.progress-bar { background: linear-gradient(90deg, var(--forest), var(--lime)); border-radius: 99px; transition: width 550ms ease; }
+.total-number { color: var(--forest); font-size: 35px; font-weight: 700; line-height: 1; }
+.total-caption { color: var(--muted); font-size: 12px; }
+.remaining { color: var(--forest); font-size: 12px; font-weight: 700; }
+.saved-state { color: #728078; font-size: 11px; }
+.saved-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; background: #66b985; border-radius: 50%; }
+
+.history-list { max-height: 450px; overflow-y: auto; }
+.history-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.history-row:last-child { border-bottom: 0; }
+.history-sprite { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; overflow: hidden; background: #f3f7f2; border-radius: 7px; }
+.history-sprite img { width: 40px; height: 40px; image-rendering: pixelated; object-fit: contain; }
+.history-sprite .bi { color: #97a69d; font-size: 18px; }
+.summary-list { display: grid; gap: 8px; }
+.summary-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: #f5f8f4; border-radius: 6px; }
+.summary-row .history-sprite { width: 36px; height: 36px; flex-basis: 36px; background: #fff; }
+.summary-row .history-sprite img { width: 34px; height: 34px; }
+.summary-name { flex: 1; min-width: 0; color: var(--forest); font-size: 12px; font-weight: 700; }
+.summary-counts { color: var(--muted); font-size: 10px; line-height: 1.45; text-align: right; }
+.summary-counts strong { color: var(--forest); font-size: 11px; }
+.history-name { color: var(--forest); font-size: 13px; font-weight: 700; }
+.history-details { margin-top: 4px; color: var(--muted); font-size: 11px; }
+.history-count { padding: 4px 8px; color: var(--forest); background: var(--mint); border-radius: 5px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.empty-history { padding: 28px 10px; color: var(--muted); font-size: 13px; text-align: center; }
+.empty-history i { display: block; margin-bottom: 8px; color: #98aa9e; font-size: 22px; }
+.section-divider { margin: 20px 0; border-color: var(--line); opacity: 1; }
+.reset-link { color: #a45141; font-size: 12px; font-weight: 700; text-decoration: none; }
+.reset-link:hover { color: #813727; }
+
+.celebration {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #102d28b8;
+    animation: fade-in 220ms ease-out;
+}
+
+.celebration[hidden] { display: none; }
+.celebration-card { position: relative; z-index: 2; width: min(390px, calc(100% - 32px)); padding: 30px; color: var(--forest); background: #fff; border: 3px solid var(--lime); border-radius: 12px; text-align: center; box-shadow: 0 20px 70px #0005; animation: pop-in 450ms cubic-bezier(.2, .9, .2, 1.2); }
+.celebration-card .bi { color: #e4a927; font-size: 34px; }
+.celebration-card h2 { margin: 12px 0 7px; font-size: 25px; font-weight: 700; }
+.celebration-card p { margin: 0; color: var(--muted); font-size: 13px; }
+.sparkle { position: absolute; z-index: 1; color: var(--lime); font-size: 23px; animation: sparkle-burst 1.8s ease-out both; }
+.toast-container { z-index: 30; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
+@keyframes sparkle-burst { 0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(1.3) rotate(130deg); } }
+
+@media (max-width: 575.98px) {
+    .panel { padding: 17px; }
+    .topbar { border-radius: 6px; }
+    .topbar .btn-label { display: none; }
+    .profile-sprite { width: 64px; height: 64px; flex-basis: 64px; }
+    .profile-sprite img { width: 62px; height: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="container app-shell py-4 py-lg-5">
+    <header class="topbar d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 p-md-4 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></div>
+            <div>
+                <div class="eyebrow">KANTO · FIRE RED</div>
+                <div class="brand-name">EV Studio</div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button id="browserConnectButton" class="btn btn-sm btn-outline-light" type="button" onclick="abrirBaseJSON()" title="Conectar una carpeta para sincronizar el JSON">
+                <i class="bi bi-folder2-open"></i><span class="btn-label ms-2">Conectar carpeta</span>
+            </button>
+            <button id="browserCreateButton" class="btn btn-sm btn-outline-light" type="button" onclick="crearBaseJSON()" title="Crear pokemon-evs.json en una carpeta">
+                <i class="bi bi-database-add"></i><span class="btn-label ms-2">Crear base</span>
+            </button>
+            <button class="btn btn-sm btn-outline-light" type="button" onclick="exportarRespaldo()" title="Descargar respaldo">
+                <i class="bi bi-download"></i><span class="btn-label ms-2">Exportar</span>
+            </button>
+            <button class="btn btn-sm btn-outline-light" type="button" onclick="document.getElementById('archivoImportar').click()" title="Importar respaldo">
+                <i class="bi bi-upload"></i><span class="btn-label ms-2">Importar</span>
+            </button>
+            <input id="archivoImportar" type="file" accept=".json,application/json" class="d-none" onchange="importarRespaldo(event)">
+        </div>
+    </header>
+
+    <main class="row g-4">
+        <div class="col-lg-7">
+            <section class="panel profile-panel mb-4">
+                <div class="profile-content">
+                    <div class="panel-heading mb-3">
+                        <div>
+                            <div class="eyebrow mb-2">PERFIL ACTIVO</div>
+                            <h1 class="h5 mb-0 fw-bold">Pokémon en entrenamiento</h1>
+                        </div>
+                        <span class="badge rounded-pill text-bg-light text-success-emphasis">Gen III</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="profile-sprite">
+                            <i id="targetPlaceholder" class="bi bi-stars"></i>
+                            <img id="targetSprite" alt="" hidden>
+                        </div>
+                        <div class="flex-grow-1">
+                            <label class="form-label" for="profileSelect">Perfiles guardados</label>
+                            <div class="input-group mb-2">
+                                <select id="profileSelect" class="form-select" onchange="seleccionarPerfil()"></select>
+                                <button class="btn btn-outline-light" type="button" onclick="eliminarPerfil()" title="Eliminar perfil activo"><i class="bi bi-trash3"></i></button>
+                            </div>
+                            <label class="form-label" for="targetPokemon">Abrir o crear perfil</label>
+                            <div class="input-group">
+                                <input id="targetPokemon" class="form-control" list="speciesOptions" value="" placeholder="Ej: Vaporeon" autocomplete="off" oninput="actualizarSprite('targetPokemon', 'targetSprite', 'targetPlaceholder')">
+                                <button class="btn btn-lime px-3" type="button" onclick="cambiarPerfil()" title="Abrir o crear perfil"><i class="bi bi-arrow-return-right"></i><span class="d-none d-sm-inline ms-1">Abrir</span></button>
+                            </div>
+                            <div id="profileHelp" class="form-text text-light-emphasis">Crea el primer perfil escribiendo el Pokémon arriba.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading mb-4">
+                    <div>
+                        <div class="panel-kicker mb-1">Nuevo registro</div>
+                        <h2 class="panel-title">Registrar combate</h2>
+                    </div>
+                    <i class="bi bi-controller fs-4 text-success"></i>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-8">
+                        <label class="form-label" for="pokemon">Pokémon derrotado u objeto usado</label>
+                        <div class="input-group">
+                            <input id="pokemon" class="form-control" list="pokemonOptions" placeholder="Busca Pokémon o vitamina..." autocomplete="off" oninput="manejarFuenteInput()">
+                            <span class="input-group-text sprite-wrap">
+                                <i id="pokemonPlaceholder" class="bi bi-search"></i>
+                                <img id="pokemonSprite" alt="" hidden>
+                            </span>
+                        </div>
+                        <div class="form-text">Sugerencias de Pokémon y vitaminas; los EV se completan para los objetos.</div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label id="cantidadLabel" class="form-label" for="cantidad">Cantidad derrotada</label>
+                        <input id="cantidad" class="form-control" type="number" value="1" min="1" step="1" inputmode="numeric" oninput="actualizarCamposFuente()">
+                    </div>
+                </div>
+
+                <datalist id="pokemonOptions"></datalist>
+                <datalist id="speciesOptions"></datalist>
+
+                <hr class="section-divider">
+                <div class="d-flex align-items-baseline justify-content-between gap-2 mb-3">
+                    <h3 class="h6 fw-bold mb-0">EVs que entrega cada uno</h3>
+                    <span class="text-secondary small">Por Pokémon</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6 col-md-4"><label class="form-label" for="ps">PS</label><input id="ps" class="form-control" type="number" value="0" min="0" step="1" inputmode="numeric"></div>
+                    <div class="col-6 col-md-4"><label class="form-label" for="ataque">Ataque</label><input id="ataque" class="form-control" type="number" value="0" min="0" step="1" inputmode="numeric"></div>
+                    <div class="col-6 col-md-4"><label class="form-label" for="defensa">Defensa</label><input id="defensa" class="form-control" type="number" value="0" min="0" step="1" inputmode="numeric"></div>
+                    <div class="col-6 col-md-4"><label class="form-label" for="ataqueesp">Ataque Especial</label><input id="ataqueesp" class="form-control" type="number" value="0" min="0" step="1" inputmode="numeric"></div>
+                    <div class="col-6 col-md-4"><label class="form-label" for="defensaesp">Defensa Especial</label><input id="defensaesp" class="form-control" type="number" value="0" min="0" step="1" inputmode="numeric"></div>
+                    <div class="col-6 col-md-4"><label class="form-label" for="velocidad">Velocidad</label><input id="velocidad" class="form-control" type="number" value="0" min="0" step="1" inputmode="numeric"></div>
+                </div>
+
+                <button id="registerButton" class="btn btn-lime w-100 mt-4 py-3" type="button" onclick="registrar()">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Registrar EVs
+                </button>
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="panel mb-4" aria-live="polite">
+                <div class="panel-heading mb-4">
+                    <div>
+                        <div class="panel-kicker mb-1">Progreso del perfil</div>
+                        <h2 class="panel-title">EVs acumulados</h2>
+                    </div>
+                    <i class="bi bi-bar-chart-line fs-4 text-success"></i>
+                </div>
+
+                <p id="recomendacionContexto" class="rules-note mb-3">Selecciona un Pokémon derrotado para estimar cuántos combates necesitas por estadística.</p>
+                <div id="estadisticas" class="row g-2"></div>
+                <hr class="section-divider">
+                <div class="d-flex align-items-end justify-content-between mb-3">
+                    <div><div class="total-number"><span id="total">0</span><span class="fs-6 text-secondary"> / 510</span></div><div class="total-caption mt-1">EVs totales</div></div>
+                    <div id="restantes" class="remaining text-end">510 disponibles</div>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Progreso total de EVs" aria-valuemin="0" aria-valuemax="510" aria-valuenow="0">
+                    <div id="barraProgreso" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="saved-state mt-3"><span class="saved-dot"></span><span id="estadoGuardado">Cargando datos...</span></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading mb-2">
+                    <div>
+                        <div class="panel-kicker mb-1">Sesiones recientes</div>
+                        <h2 class="panel-title">Historial</h2>
+                    </div>
+                    <i class="bi bi-clock-history fs-4 text-success"></i>
+                </div>
+                <div class="panel-kicker mt-3 mb-2">Totales por Pokémon derrotado</div>
+                <div id="resumenCombates" class="summary-list"></div>
+                <hr class="section-divider">
+                <div class="panel-kicker mb-1">Registros de combate</div>
+                <div id="historial" class="history-list"></div>
+                <hr class="section-divider">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <span class="saved-state">El respaldo JSON guarda todos tus perfiles.</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-link reset-link p-0" type="button" onclick="borrarHistorial()"><i class="bi bi-journal-x me-1"></i>Borrar historial</button>
+                        <button class="btn btn-link reset-link p-0" type="button" onclick="reiniciar()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="text-center text-secondary small py-4">EV Studio <span class="mx-1">·</span> Datos guardados automáticamente</footer>
+</div>
+
+<div class="modal fade" id="modalInicio" tabindex="-1" aria-labelledby="modalInicioTitulo" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5 fw-bold" id="modalInicioTitulo">¿Cómo quieres comenzar?</h2>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">No hay perfiles guardados. Crea una base nueva o carga un archivo JSON existente.</p>
+            </div>
+            <div class="modal-footer flex-column flex-sm-row">
+                <button class="btn btn-outline-success" type="button" onclick="crearBaseNueva()">
+                    <i class="bi bi-database-add me-1"></i>Crear base nueva
+                </button>
+                <button class="btn btn-success" type="button" onclick="solicitarCargaBase()">
+                    <i class="bi bi-folder2-open me-1"></i>Cargar base existente
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="celebracion" class="celebration" hidden role="status" aria-live="assertive">
+    <div class="celebration-card">
+        <i class="bi bi-stars"></i>
+        <h2>¡Entrenamiento completo!</h2>
+        <p><strong id="celebrationName">Vaporeon</strong> alcanzó los 510 EVs disponibles.</p>
+        <button class="btn btn-lime mt-3 px-4" type="button" onclick="cerrarCelebracion()">¡Genial!</button>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex"><div id="toastMessage" class="toast-body"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>
+    </div>
+</div>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/pokemon-data.js"></script>
+<script>
+const MAX_TOTAL = 510;
+const MAX_STAT = 255;
+const MAX_USEFUL_STAT = 252;
+const STORAGE_KEY = "pokemonEVS";
+const HANDLE_DB_NAME = "pokemonEVFileAccess";
+const JSON_DATABASE_FILENAME = "pokemon-evs.json";
+const PROJECT_FOLDER_NAME = "EV Studio";
+const statNames = {
+    ps: "PS",
+    ataque: "Ataque",
+    defensa: "Defensa",
+    ataqueesp: "Ataque Especial",
+    defensaesp: "Defensa Especial",
+    velocidad: "Velocidad"
+};
+const statKeys = Object.keys(statNames);
+const evItems = [
+    { name: "Más PS", aliases: ["HP Up"], sprite: "hp-up", icon: "bi-heart-pulse-fill", spriteUrl: "https://images.wikidexcdn.net/mwuploads/wikidex/3/37/latest/20090701092930/M%C3%A1s_PS.png", stat: "ps" },
+    { name: "Proteína", aliases: ["Protein"], sprite: "protein", icon: "bi-lightning-charge-fill", spriteUrl: "https://images.wikidexcdn.net/mwuploads/wikidex/a/a6/latest/20090701092821/Prote%C3%ADna.png", stat: "ataque" },
+    { name: "Hierro", aliases: ["Iron"], sprite: "iron", icon: "bi-shield-fill", spriteUrl: "https://images.wikidexcdn.net/mwuploads/wikidex/a/a4/latest/20090701092848/Hierro.png", stat: "defensa" },
+    { name: "Calcio", aliases: ["Calcium"], sprite: "calcium", icon: "bi-lightning-fill", spriteUrl: "https://images.wikidexcdn.net/mwuploads/wikidex/5/54/latest/20090701092803/Calcio.png", stat: "ataqueesp" },
+    { name: "Zinc", aliases: [], sprite: "zinc", icon: "bi-shield-check", spriteUrl: "https://images.wikidexcdn.net/mwuploads/wikidex/c/cb/latest/20090701092944/Zinc.png", stat: "defensaesp" },
+    { name: "Carburante", aliases: ["Carbos"], sprite: "carbos", icon: "bi-speedometer2", spriteUrl: "https://images.wikidexcdn.net/mwuploads/wikidex/b/b4/latest/20090623102805/Carburante.png", stat: "velocidad" }
+].map(item => ({ ...item, amount: 10, limit: 100 }));
+let pokemonCatalog = window.POKEMON_CATALOG || [];
+let lastEntrySource = "";
+let selectedEnemyYield = null;
+let yieldStatus = "idle";
+let yieldRequest = 0;
+let activePokemon = "";
+let evs = crearEVs();
+let historial = [];
+let database = { estatusdb: 0, activeProfile: null, profiles: {} };
+let databaseDirectoryHandle = null;
+let databaseWriteQueue = Promise.resolve();
+let generationThreeSpritesPromise = null;
+
+function crearEVs() {
+    return { ps: 0, ataque: 0, defensa: 0, ataqueesp: 0, defensaesp: 0, velocidad: 0 };
+}
+
+function crearPerfil(name) {
+    return { name, evs: crearEVs(), historial: [] };
+}
+
+function normalizarNombre(name) {
+    return String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function copiar(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+
+function buscarPokemon(name) {
+    const key = normalizarNombre(name);
+    return pokemonCatalog.find(item => normalizarNombre(item.name) === key);
+}
+
+function buscarObjeto(name) {
+    const key = normalizarNombre(name);
+    return evItems.find(item => [item.name, ...item.aliases].some(alias => normalizarNombre(alias) === key));
+}
+
+function rutaSprite(match, item) {
+    if (item) return item.spriteUrl || `assets/sprites/items/${item.sprite}.png`;
+    if (match) return `assets/sprites/pokemon/${match.id}.png`;
+    return "";
+}
+
+function encontrarPokemonPorNombreDeSprite(name) {
+    if (/^nidoran/i.test(name)) {
+        if (/♀|female|hembra/i.test(name)) return pokemonCatalog.find(item => item.name === "nidoran-f");
+        if (/♂|male|macho/i.test(name)) return pokemonCatalog.find(item => item.name === "nidoran-m");
+    }
+    const spriteName = normalizarNombre(name).replace(/-/g, "");
+    if (spriteName === "deoxys") return pokemonCatalog.find(item => item.name === "deoxys-normal");
+    return pokemonCatalog.find(item => normalizarNombre(item.name).replace(/-/g, "") === spriteName);
+}
+
+async function cargarSpritesTerceraGeneracion() {
+    if (generationThreeSpritesPromise) return generationThreeSpritesPromise;
+    generationThreeSpritesPromise = (async () => {
+        const sprites = new Map();
+        let continuation = null;
+        do {
+            const parameters = new URLSearchParams({
+                action: "query",
+                generator: "categorymembers",
+                gcmtitle: "Categoría:Iconos de Pokémon de la tercera generación",
+                gcmnamespace: "6",
+                gcmlimit: "500",
+                prop: "imageinfo",
+                iiprop: "url",
+                format: "json",
+                origin: "*"
+            });
+            if (continuation) {
+                Object.entries(continuation).forEach(([key, value]) => parameters.set(key, value));
+            }
+
+            const response = await fetch(`https://www.wikidex.net/api.php?${parameters}`);
+            if (!response.ok) throw new Error(`WikiDex respondió con HTTP ${response.status}`);
+            const data = await response.json();
+            Object.values(data.query?.pages || {}).forEach(page => {
+                const spriteName = page.title
+                    .replace(/^Archivo:/i, "")
+                    .replace(/\s+icono G3\.png$/i, "");
+                const pokemon = encontrarPokemonPorNombreDeSprite(spriteName);
+                const imageUrl = page.imageinfo?.[0]?.url;
+                if (pokemon && imageUrl) sprites.set(normalizarNombre(pokemon.name), imageUrl);
+            });
+            continuation = data.continue || null;
+        } while (continuation);
+        return sprites;
+    })().catch(error => {
+        generationThreeSpritesPromise = null;
+        throw error;
+    });
+    return generationThreeSpritesPromise;
+}
+
+async function actualizarSprite(inputId, imageId, placeholderId) {
+    const name = document.getElementById(inputId).value.trim();
+    const image = document.getElementById(imageId);
+    const placeholder = document.getElementById(placeholderId);
+    const match = buscarPokemon(name);
+    const item = buscarObjeto(name);
+    const requestId = String(Number(image.dataset.spriteRequest || 0) + 1);
+    image.dataset.spriteRequest = requestId;
+    if (placeholderId === "pokemonPlaceholder") {
+        placeholder.className = item ? `bi ${item.icon}` : match ? "bi bi-controller" : "bi bi-search";
+    }
+    image.hidden = true;
+    placeholder.hidden = false;
+    image.onload = null;
+    image.onerror = null;
+    image.removeAttribute("src");
+
+    let spritePath = rutaSprite(match, item);
+    if (match) {
+        try {
+            const sprites = await cargarSpritesTerceraGeneracion();
+            spritePath = sprites.get(normalizarNombre(match.name)) || spritePath;
+        } catch (error) {
+            console.error("No se pudieron consultar los iconos de Pokémon de WikiDex.", error);
+        }
+    }
+    if (image.dataset.spriteRequest !== requestId) return;
+    if (!spritePath) {
+        image.hidden = true;
+        placeholder.hidden = false;
+        image.removeAttribute("src");
+        image.onload = null;
+        image.onerror = null;
+        return;
+    }
+
+    image.hidden = true;
+    placeholder.hidden = false;
+    image.alt = name;
+    image.onload = () => {
+        if (image.dataset.spriteRequest !== requestId) return;
+        image.hidden = false;
+        placeholder.hidden = true;
+    };
+    image.onerror = () => {
+        if (image.dataset.spriteRequest !== requestId) return;
+        console.error(`No se pudo cargar el icono de ${name}: ${spritePath}`);
+        image.hidden = true;
+        image.removeAttribute("src");
+        placeholder.hidden = false;
+    };
+    image.src = spritePath;
+}
+
+function manejarFuenteInput() {
+    const name = document.getElementById("pokemon").value.trim();
+    const sourceKey = normalizarNombre(name);
+    const item = buscarObjeto(name);
+    if (sourceKey !== lastEntrySource) {
+        statKeys.forEach(stat => { document.getElementById(stat).value = 0; });
+        lastEntrySource = sourceKey;
+    }
+    document.getElementById("cantidadLabel").textContent = item ? "Cantidad usada" : "Cantidad derrotada";
+    if (item) actualizarCamposFuente();
+    actualizarSprite("pokemon", "pokemonSprite", "pokemonPlaceholder");
+    actualizarRendimiento();
+}
+
+function actualizarCamposFuente() {
+    const item = buscarObjeto(document.getElementById("pokemon").value.trim());
+    if (!item) return;
+    const cantidad = Math.max(1, Number(document.getElementById("cantidad").value) || 1);
+    const restante = Math.max(0, item.limit - evs[item.stat]);
+    statKeys.forEach(stat => {
+        document.getElementById(stat).value = stat === item.stat
+            ? Math.min(item.amount * cantidad, restante)
+            : 0;
+    });
+}
+
+function actualizarCamposPokemon(yields) {
+    const name = document.getElementById("pokemon").value.trim();
+    if (!buscarPokemon(name) || lastEntrySource !== normalizarNombre(name)) return;
+    statKeys.forEach(stat => {
+        document.getElementById(stat).value = yields[stat] || 0;
+    });
+}
+
+function actualizarRendimiento() {
+    const name = document.getElementById("pokemon").value.trim();
+    const item = buscarObjeto(name);
+    const match = buscarPokemon(name);
+    const requestId = ++yieldRequest;
+    selectedEnemyYield = null;
+
+    if (item) {
+        actualizarCamposFuente();
+        const yields = Object.fromEntries(statKeys.map(stat => [stat, stat === item.stat ? item.amount : 0]));
+        selectedEnemyYield = { name: item.name, yields, isItem: true, limit: item.limit, stat: item.stat };
+        yieldStatus = "ready";
+        actualizar();
+        return;
+    }
+
+    if (!match) {
+        yieldStatus = "idle";
+        actualizar();
+        return;
+    }
+
+    if (requestId !== yieldRequest) return;
+    const yields = match.yields || Object.fromEntries(statKeys.map(stat => [stat, 0]));
+    selectedEnemyYield = { name: match.name, yields };
+    yieldStatus = "ready";
+    actualizarCamposPokemon(yields);
+    actualizar();
+}
+
+async function cargarCatalogo() {
+    const options = document.getElementById("pokemonOptions");
+    const speciesOptions = document.getElementById("speciesOptions");
+    options.replaceChildren();
+    speciesOptions.replaceChildren();
+    pokemonCatalog.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.name.split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+        options.append(option.cloneNode());
+        speciesOptions.append(option);
+    });
+    evItems.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.name;
+        options.append(option);
+    });
+    actualizarSprite("pokemon", "pokemonSprite", "pokemonPlaceholder");
+    actualizarSprite("targetPokemon", "targetSprite", "targetPlaceholder");
+    actualizarRendimiento();
+    actualizarTemaPerfil();
+    actualizar();
+}
+
+function validarPokemon(name) {
+    if (pokemonCatalog.length && !buscarPokemon(name)) {
+        mostrarToast("Elige un Pokémon de las sugerencias para usar su nombre correcto.");
+        return false;
+    }
+    return true;
+}
+
+function validarFuente(name) {
+    return Boolean(buscarObjeto(name)) || validarPokemon(name);
+}
+
+function guardar() {
+    const profileKey = normalizarNombre(activePokemon);
+    if (activePokemon && database.profiles[profileKey]) {
+        database.profiles[profileKey] = { name: activePokemon, evs: copiar(evs), historial: copiar(historial) };
+        database.activeProfile = profileKey;
+    } else {
+        database.activeProfile = null;
+    }
+    database.estatusdb = Object.keys(database.profiles).length ? 1 : 0;
+    actualizarSelectorPerfiles();
+    if (window.electronAPI?.isElectron) {
+        document.getElementById("estadoGuardado").textContent = "Guardando en la base de datos local...";
+    } else {
+        document.getElementById("estadoGuardado").textContent = "Cambios en memoria; exporta un respaldo para guardarlos";
+    }
+    programarEscrituraBaseJSON();
+}
+
+function actualizarSelectorPerfiles() {
+    const selector = document.getElementById("profileSelect");
+    if (!selector) return;
+    const currentKey = normalizarNombre(database.activeProfile || activePokemon);
+    selector.replaceChildren();
+    const profiles = Object.entries(database.profiles)
+        .sort(([, first], [, second]) => first.name.localeCompare(second.name, "es"))
+    if (!profiles.length) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "Sin perfiles";
+        option.disabled = true;
+        option.selected = true;
+        selector.append(option);
+        selector.disabled = true;
+        document.getElementById("profileHelp").textContent = "Crea el primer perfil escribiendo el Pokémon arriba.";
+        return;
+    }
+    selector.disabled = false;
+    document.getElementById("profileHelp").textContent = "Selecciona un perfil o escribe un Pokémon para crear uno.";
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Selecciona un perfil";
+    placeholder.disabled = true;
+    selector.append(placeholder);
+    profiles.forEach(([key, profile]) => {
+            const option = document.createElement("option");
+            option.value = key;
+            option.textContent = profile.name;
+            selector.append(option);
+        });
+    selector.value = database.profiles[currentKey] ? currentKey : "";
+}
+
+function normalizarPerfil(profile, fallbackName) {
+    const cleanEvs = crearEVs();
+    statKeys.forEach(stat => {
+        const value = Number(profile?.evs?.[stat]);
+        cleanEvs[stat] = Number.isInteger(value) && value >= 0 ? value : 0;
+    });
+    return {
+        name: typeof profile?.name === "string" && profile.name.trim() ? profile.name.trim() : fallbackName,
+        evs: cleanEvs,
+        historial: Array.isArray(profile?.historial) ? profile.historial : []
+    };
+}
+
+function cargarBaseDatos(data, persist = true) {
+    if (data && data.profiles && typeof data.profiles === "object") {
+        const profiles = {};
+        Object.entries(data.profiles).forEach(([key, profile]) => {
+            const clean = normalizarPerfil(profile, key);
+            profiles[normalizarNombre(clean.name)] = clean;
+        });
+        database = {
+            estatusdb: Object.keys(profiles).length ? 1 : 0,
+            activeProfile: data.activeProfile,
+            profiles
+        };
+    } else {
+        throw new Error("Formato de respaldo no válido");
+    }
+
+    database.activeProfile = null;
+    activePokemon = "";
+    evs = crearEVs();
+    historial = [];
+    document.getElementById("targetPokemon").value = activePokemon;
+    if (persist) guardar();
+    actualizarSelectorPerfiles();
+    actualizar();
+    actualizarSprite("targetPokemon", "targetSprite", "targetPlaceholder");
+    actualizarTemaPerfil();
+}
+
+async function cargar() {
+    try {
+        if (window.electronAPI?.isElectron) {
+            const result = await window.electronAPI.loadDatabase();
+            cargarBaseDatos(result.database, false);
+            if (result.isNew ||
+                result.database.estatusdb !== database.estatusdb ||
+                result.database.activeProfile !== database.activeProfile) {
+                programarEscrituraBaseJSON();
+            } else {
+                document.getElementById("estadoGuardado").textContent = database.estatusdb
+                    ? "Base local cargada; selecciona un perfil"
+                    : "Base local vacía; crea tu primer perfil";
+            }
+            if (database.estatusdb === 0) mostrarModalInicio();
+        } else {
+            document.getElementById("estadoGuardado").textContent = "Sin perfiles; crea uno para empezar";
+        }
+    } catch (error) {
+        console.error("No se pudieron leer los datos guardados", error);
+        document.getElementById("estadoGuardado").textContent = "No se pudieron cargar los datos";
+        mostrarToast("No se pudieron leer los datos guardados. Revisa la base JSON antes de continuar.");
+    }
+    document.getElementById("targetPokemon").value = activePokemon;
+    actualizarSelectorPerfiles();
+    actualizarTemaPerfil();
+    actualizar();
+}
+
+function mostrarModalInicio() {
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("modalInicio")).show();
+}
+
+function cerrarModalInicio() {
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("modalInicio")).hide();
+}
+
+function crearBaseNueva() {
+    if (Object.keys(database.profiles).length && !confirm("¿Descartar los perfiles actuales y crear una base vacía?")) return;
+    selectedEnemyYield = null;
+    yieldStatus = "idle";
+    lastEntrySource = "";
+    document.getElementById("pokemon").value = "";
+    document.getElementById("cantidad").value = 1;
+    statKeys.forEach(stat => { document.getElementById(stat).value = 0; });
+    cargarBaseDatos({ estatusdb: 0, activeProfile: null, profiles: {} });
+    cerrarModalInicio();
+}
+
+function solicitarCargaBase() {
+    document.getElementById("archivoImportar").click();
+}
+
+function limpiarDatosHeredadosElectron() {
+    if (!window.electronAPI?.isElectron) return;
+    try {
+        localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+        console.error("No se pudo eliminar el perfil heredado de Electron.", error);
+        mostrarToast("No se pudo limpiar el perfil antiguo del almacenamiento de Electron.");
+    }
+    if (!window.indexedDB) return;
+    try {
+        const request = indexedDB.deleteDatabase(HANDLE_DB_NAME);
+        request.onerror = () => console.error("No se pudo eliminar el permiso heredado de carpeta.", request.error);
+        request.onblocked = () => mostrarToast("Cierra otras ventanas antiguas de EV Studio para limpiar el permiso de carpeta.");
+    } catch (error) {
+        console.error("No se pudo solicitar la limpieza del permiso heredado de carpeta.", error);
+    }
+}
+
+function cambiarPerfil() {
+    const requestedName = document.getElementById("targetPokemon").value.trim();
+    if (!requestedName) {
+        mostrarToast("Escribe el nombre del Pokémon que vas a entrenar.");
+        return;
+    }
+    if (!validarPokemon(requestedName)) return;
+
+    const found = buscarPokemon(requestedName);
+    const name = found ? found.name.split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ") : requestedName;
+    guardar();
+    const key = normalizarNombre(name);
+    if (!database.profiles[key]) database.profiles[key] = crearPerfil(name);
+    activePokemon = database.profiles[key].name;
+    evs = copiar(database.profiles[key].evs);
+    historial = copiar(database.profiles[key].historial);
+    document.getElementById("targetPokemon").value = activePokemon;
+    guardar();
+    actualizar();
+    actualizarSprite("targetPokemon", "targetSprite", "targetPlaceholder");
+    actualizarTemaPerfil();
+    mostrarToast(`Perfil de ${activePokemon} listo.`);
+}
+
+function seleccionarPerfil() {
+    const profileKey = document.getElementById("profileSelect").value;
+    const profile = database.profiles[profileKey];
+    if (!profile) return;
+    guardar();
+    database.activeProfile = profileKey;
+    activePokemon = profile.name;
+    evs = copiar(profile.evs);
+    historial = copiar(profile.historial);
+    document.getElementById("targetPokemon").value = activePokemon;
+    actualizarSprite("targetPokemon", "targetSprite", "targetPlaceholder");
+    actualizarTemaPerfil();
+    guardar();
+    actualizar();
+}
+
+const typeThemes = {
+    normal: ["#6d6654", "#484337", "#f2eee2", "#e7d9a8", "#f8f6f0"],
+    fire: ["#a63d22", "#6f2415", "#faece5", "#ffc27d", "#fff8f2"],
+    water: ["#245eaa", "#173e75", "#e7f0fc", "#91c5ff", "#f3f8ff"],
+    electric: ["#806600", "#5b4900", "#fbf5d9", "#ffe36e", "#fffdf2"],
+    grass: ["#347342", "#20502d", "#e7f4e8", "#a9dfa2", "#f5fbf4"],
+    ice: ["#317f88", "#20575e", "#e5f6f6", "#a8e8e8", "#f3fbfb"],
+    fighting: ["#a33d3b", "#6f2728", "#fae9e9", "#f6a8a4", "#fff6f6"],
+    poison: ["#773b94", "#4d2464", "#f3eafa", "#d9a4f0", "#fbf6ff"],
+    ground: ["#8b5a2b", "#5f3b1b", "#f6eee4", "#e8bd7c", "#fcf8f2"],
+    flying: ["#566da5", "#364873", "#eceffc", "#b8c5f5", "#f7f8ff"],
+    psychic: ["#ad3f75", "#75274d", "#f9eaf1", "#f4a7c8", "#fff6fa"],
+    bug: ["#657323", "#414c16", "#f1f5df", "#d3e277", "#fafcf1"],
+    rock: ["#77663c", "#50452a", "#f2eedf", "#d5c18b", "#fbfaf5"],
+    ghost: ["#53457e", "#382e58", "#efebf8", "#b7a4ec", "#f9f7ff"],
+    dragon: ["#5144a0", "#352d6d", "#eeecfc", "#b5a9ff", "#f8f7ff"],
+    dark: ["#4c4542", "#302c2a", "#eeebea", "#c5b9b3", "#f7f5f4"],
+    steel: ["#536878", "#364754", "#edf2f5", "#b8d0df", "#f7fafb"],
+    fairy: ["#a14378", "#6e2d55", "#faeaf3", "#f4aed1", "#fff7fb"]
+};
+
+function actualizarTemaPerfil() {
+    const profile = buscarPokemon(activePokemon);
+    const theme = typeThemes[profile?.types?.[0]] || typeThemes.normal;
+    const root = document.documentElement;
+    root.style.setProperty("--forest", theme[0]);
+    root.style.setProperty("--forest-deep", theme[1]);
+    root.style.setProperty("--mint", theme[2]);
+    root.style.setProperty("--profile-soft", theme[2]);
+    root.style.setProperty("--lime", theme[3]);
+    root.style.setProperty("--paper", theme[4]);
+    document.querySelector('meta[name="theme-color"]').content = theme[0];
+}
+
+function eliminarPerfil() {
+    const profileKey = database.activeProfile;
+    const profile = database.profiles[profileKey];
+    if (!profile) {
+        mostrarToast("No hay ningún perfil que eliminar.");
+        return;
+    }
+    const profileName = profile.name;
+    if (!confirm(`¿Eliminar el perfil de ${profileName}, sus EVs y su historial?`)) return;
+    delete database.profiles[profileKey];
+    database.activeProfile = null;
+    activePokemon = "";
+    evs = crearEVs();
+    historial = [];
+    document.getElementById("targetPokemon").value = activePokemon;
+    actualizarSprite("targetPokemon", "targetSprite", "targetPlaceholder");
+    actualizarTemaPerfil();
+    guardar();
+    actualizar();
+    mostrarToast(`Perfil de ${profileName} eliminado.`);
+}
+
+function borrarHistorial() {
+    if (!historial.length) {
+        mostrarToast("El historial ya está vacío.");
+        return;
+    }
+    if (!confirm(`¿Borrar solo el historial de ${activePokemon}? Los EVs se conservarán.`)) return;
+    historial = [];
+    guardar();
+    actualizar();
+    mostrarToast("Historial borrado; los EVs siguen guardados.");
+}
+
+function registrar() {
+    if (!activePokemon) {
+        mostrarToast("Crea un perfil antes de registrar EVs.");
+        return;
+    }
+    const totalAnterior = Object.values(evs).reduce((total, value) => total + value, 0);
+    if (totalAnterior >= MAX_TOTAL) {
+        mostrarToast("Este Pokémon ya alcanzó el límite total de 510 EVs.");
+        return;
+    }
+
+    const pokemon = document.getElementById("pokemon").value.trim();
+    const objeto = buscarObjeto(pokemon);
+    const cantidad = Number(document.getElementById("cantidad").value);
+    if (!pokemon || !Number.isInteger(cantidad) || cantidad < 1 || !validarFuente(pokemon)) {
+        if (!pokemon || !Number.isInteger(cantidad) || cantidad < 1) mostrarToast("Escribe un Pokémon y una cantidad válida.");
+        return;
+    }
+
+    if (objeto) {
+        if (evs[objeto.stat] >= MAX_STAT) {
+            mostrarToast(`${statNames[objeto.stat]} ya alcanzó el límite de 255 EVs.`, "danger");
+            return;
+        }
+        const unidadesDisponibles = Math.floor(Math.max(0, objeto.limit - evs[objeto.stat]) / objeto.amount);
+        if (cantidad > unidadesDisponibles) {
+            const maximoUnidades = Math.floor(objeto.limit / objeto.amount);
+            mostrarToast(
+                `No se registró: solicitaste ${cantidad} dosis de ${objeto.name}. Las vitaminas solo pueden aportar hasta ${objeto.limit} EV a ${statNames[objeto.stat]} (${maximoUnidades} dosis desde 0); con los ${evs[objeto.stat]} EV actuales, puedes usar como máximo ${unidadesDisponibles} dosis más.`,
+                "danger"
+            );
+            return;
+        }
+    }
+
+    const nuevos = {};
+    let suma = 0;
+    for (const stat of statKeys) {
+        const valor = Number(document.getElementById(stat).value);
+        if (!Number.isInteger(valor) || valor < 0) {
+            mostrarToast("Los EVs deben ser números enteros iguales o mayores que cero.");
+            return;
+        }
+        const solicitados = objeto
+            ? (stat === objeto.stat ? objeto.amount * cantidad : 0)
+            : valor * cantidad;
+        const limiteEstadistica = Math.max(0, MAX_STAT - evs[stat]);
+        const limiteVitamina = objeto && stat === objeto.stat
+            ? Math.max(0, objeto.limit - evs[stat])
+            : solicitados;
+        nuevos[stat] = Math.min(solicitados, limiteEstadistica, limiteVitamina);
+        suma += nuevos[stat];
+    }
+
+    if (objeto && nuevos[objeto.stat] === 0) {
+        const mensaje = evs[objeto.stat] >= MAX_STAT
+            ? `${statNames[objeto.stat]} ya alcanzó el límite de 255 EVs.`
+            : `${objeto.name} ya no aumenta esta estadística; las vitaminas tienen un límite de 100 EV.`;
+        mostrarToast(mensaje);
+        return;
+    }
+
+    if (suma === 0) {
+        const statAlMaximo = statKeys.find(stat => Number(document.getElementById(stat).value) > 0 && evs[stat] >= MAX_STAT);
+        mostrarToast(statAlMaximo
+            ? `${statNames[statAlMaximo]} ya alcanzó el límite de 255 EVs.`
+            : "Este registro no otorga EVs.");
+        return;
+    }
+
+    if (totalAnterior + suma > MAX_TOTAL) {
+        mostrarToast("Este combate superaría el límite total de 510 EVs.");
+        return;
+    }
+
+    for (const stat of statKeys) evs[stat] += nuevos[stat];
+    historial.unshift({ pokemon: objeto?.name || pokemon, cantidad, nuevos });
+    guardar();
+    actualizar();
+    if (totalAnterior < MAX_TOTAL && suma > 0 && Object.values(evs).reduce((total, value) => total + value, 0) === MAX_TOTAL) celebrarLimite();
+
+    if (objeto) actualizarCamposFuente();
+    else document.getElementById("cantidad").value = 1;
+}
+
+function crearIconoHistorial(name) {
+    const spriteWrap = document.createElement("span");
+    spriteWrap.className = "history-sprite";
+    const pokemonMatch = buscarPokemon(name);
+    const itemMatch = buscarObjeto(name);
+    const spritePath = rutaSprite(pokemonMatch, itemMatch);
+    const placeholder = document.createElement("i");
+    placeholder.className = itemMatch
+        ? `bi ${itemMatch.icon}`
+        : pokemonMatch ? "bi bi-controller" : "bi bi-question-circle";
+    spriteWrap.append(placeholder);
+
+    if (itemMatch && spritePath) {
+        const image = document.createElement("img");
+        image.alt = name;
+        image.onload = () => spriteWrap.replaceChildren(image);
+        image.onerror = () => console.error(`No se pudo cargar el icono del objeto ${name}: ${spritePath}`);
+        image.src = spritePath;
+    } else if (pokemonMatch) {
+        cargarSpritesTerceraGeneracion()
+            .then(sprites => {
+                const imageUrl = sprites.get(normalizarNombre(pokemonMatch.name));
+                if (!imageUrl) return;
+                const image = document.createElement("img");
+                image.alt = name;
+                image.onload = () => spriteWrap.replaceChildren(image);
+                image.onerror = () => console.error(`No se pudo cargar el icono de ${name}: ${imageUrl}`);
+                image.src = imageUrl;
+            })
+            .catch(error => console.error("No se pudieron consultar los iconos de Pokémon de WikiDex.", error));
+    }
+    return spriteWrap;
+}
+
+function actualizarResumenCombates() {
+    const summaryList = document.getElementById("resumenCombates");
+    summaryList.replaceChildren();
+    const summaries = new Map();
+
+    historial.forEach(entry => {
+        if (buscarObjeto(entry.pokemon)) return;
+        const key = normalizarNombre(entry.pokemon);
+        const summary = summaries.get(key) || { name: entry.pokemon, records: 0, defeated: 0 };
+        summary.records += 1;
+        summary.defeated += Math.max(0, Number(entry.cantidad) || 0);
+        summaries.set(key, summary);
+    });
+
+    if (!summaries.size) {
+        const empty = document.createElement("div");
+        empty.className = "saved-state py-2";
+        empty.textContent = "Todavía no hay Pokémon derrotados registrados.";
+        summaryList.append(empty);
+        return;
+    }
+
+    summaries.forEach(summary => {
+        const row = document.createElement("div");
+        row.className = "summary-row";
+        row.append(crearIconoHistorial(summary.name));
+        const name = document.createElement("span");
+        name.className = "summary-name";
+        name.textContent = summary.name;
+        const counts = document.createElement("span");
+        counts.className = "summary-counts";
+        const records = document.createElement("strong");
+        records.textContent = String(summary.records);
+        const defeated = document.createElement("strong");
+        defeated.textContent = String(summary.defeated);
+        counts.append(records, document.createTextNode(" registros"), document.createElement("br"), defeated, document.createTextNode(" derrotados"));
+        row.append(name, counts);
+        summaryList.append(row);
+    });
+}
+
+function actualizar() {
+    let total = 0;
+    const totalUsado = Object.values(evs).reduce((sum, value) => sum + value, 0);
+    const totalDisponible = Math.max(0, MAX_TOTAL - totalUsado);
+    const contexto = document.getElementById("recomendacionContexto");
+    if (!activePokemon) {
+        contexto.textContent = Object.keys(database.profiles).length
+            ? "Selecciona un perfil guardado arriba o escribe un Pokémon para crear uno."
+            : "No hay perfiles. Escribe un Pokémon arriba y pulsa Abrir para crear el primero.";
+    } else if (yieldStatus === "ready" && selectedEnemyYield) {
+        const enemyName = selectedEnemyYield.name.split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+        if (selectedEnemyYield.isItem && evs[selectedEnemyYield.stat] >= selectedEnemyYield.limit) {
+            contexto.textContent = `${enemyName} no se puede usar: ${statNames[selectedEnemyYield.stat]} ya tiene ${evs[selectedEnemyYield.stat]} EV. Las vitaminas solo aumentan esa estadística hasta 100 EV.`;
+        } else if (selectedEnemyYield.isItem && totalUsado >= MAX_TOTAL) {
+            contexto.textContent = `${enemyName} no se puede usar: este Pokémon ya alcanzó el límite total de 510 EVs.`;
+        } else {
+            contexto.textContent = selectedEnemyYield.isItem
+                ? `${enemyName} aporta 10 EVs por unidad, hasta 100 EV en su estadística.`
+                : `Estimación con la recompensa base de ${enemyName}, sin Pokérus ni objetos. 252 EVs dan el máximo útil; el límite del juego por stat es 255.`;
+        }
+    } else if (yieldStatus === "loading") {
+        contexto.textContent = "Consultando los EVs que entrega este Pokémon...";
+    } else if (yieldStatus === "offline") {
+        contexto.textContent = "No hay datos locales para este Pokémon; los límites siguen aplicándose al registrar.";
+    } else {
+        contexto.textContent = "Selecciona un Pokémon derrotado para estimar cuántos combates necesitas por estadística.";
+    }
+
+    const statsContainer = document.getElementById("estadisticas");
+    statsContainer.replaceChildren();
+    statKeys.forEach(stat => {
+        total += evs[stat];
+        const column = document.createElement("div");
+        column.className = "col-6";
+        const tile = document.createElement("div");
+        tile.className = "stat-tile";
+        const name = document.createElement("div");
+        name.className = "stat-name";
+        name.textContent = statNames[stat];
+        const value = document.createElement("div");
+        value.className = "stat-value";
+        value.append(document.createTextNode(String(evs[stat])));
+        const max = document.createElement("span");
+        max.textContent = " / 255";
+        value.append(max);
+        const usefulGap = Math.max(0, MAX_USEFUL_STAT - evs[stat]);
+        const hardGap = Math.max(0, MAX_STAT - evs[stat]);
+        const tip = document.createElement("div");
+        tip.className = "stat-tip";
+        tip.textContent = usefulGap
+            ? `Faltan ${usefulGap} EV para el máximo útil de 252; el límite real es 255.`
+            : evs[stat] < MAX_STAT
+                ? `Máximo útil (252) alcanzado; quedan ${hardGap} EV hasta 255, sin mejora adicional.`
+                : "Límite real de 255 EV alcanzado.";
+        const yieldHint = document.createElement("div");
+        yieldHint.className = "stat-yield muted";
+        const reward = selectedEnemyYield?.yields[stat] || 0;
+        const estimateGap = selectedEnemyYield?.isItem
+            ? Math.max(0, selectedEnemyYield.limit - evs[stat])
+            : usefulGap;
+        if (yieldStatus === "ready" && reward > 0 && estimateGap > 0) {
+            const itemGap = estimateGap;
+            const battles = Math.ceil(itemGap / reward);
+            const neededForAll = statKeys.reduce((sum, key) => {
+                const gained = battles * (selectedEnemyYield.yields[key] || 0);
+                const statCap = selectedEnemyYield.isItem ? selectedEnemyYield.limit : MAX_STAT;
+                return sum + Math.min(gained, Math.max(0, statCap - evs[key]));
+            }, 0);
+            const enemyName = selectedEnemyYield.name.split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+            yieldHint.classList.remove("muted");
+            yieldHint.textContent = neededForAll > totalDisponible
+                ? `El tope total de 510 se alcanzaría antes.`
+                : `≈ ${battles} ${selectedEnemyYield.isItem ? "unidad(es) de " : ""}${enemyName} (${reward} EVs c/u).`;
+        } else if (yieldStatus === "ready" && selectedEnemyYield?.isItem && evs[stat] >= selectedEnemyYield.limit) {
+            yieldHint.textContent = "Tope de vitaminas: 100 EV. Continúa con combates.";
+        } else if (yieldStatus === "ready" && usefulGap > 0) {
+            yieldHint.textContent = "El Pokémon elegido no da EV en esta estadística.";
+        } else if (yieldStatus === "ready" && usefulGap === 0) {
+            yieldHint.textContent = evs[stat] < MAX_STAT
+                ? `Quedan ${hardGap} EV hasta 255, pero no mejoran el stat.`
+                : "Límite del juego: 255 EV.";
+        } else if (evs[stat] >= MAX_USEFUL_STAT && evs[stat] < MAX_STAT) {
+            yieldHint.textContent = `Quedan ${hardGap} EV hasta 255, pero no mejoran el stat.`;
+        } else if (evs[stat] >= MAX_STAT) {
+            yieldHint.textContent = "Límite del juego: 255 EV.";
+        } else {
+            yieldHint.textContent = "Busca un Pokémon derrotado arriba para calcular combates.";
+        }
+        tile.append(name, value, tip, yieldHint);
+        column.append(tile);
+        statsContainer.append(column);
+    });
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("restantes").textContent = `${MAX_TOTAL - total} disponibles`;
+    const registerButton = document.getElementById("registerButton");
+    registerButton.disabled = !activePokemon || total >= MAX_TOTAL;
+    registerButton.title = !activePokemon
+        ? "Crea un perfil antes de registrar EVs."
+        : registerButton.disabled ? "Este Pokémon ya alcanzó el límite de 510 EVs." : "";
+    const progress = document.getElementById("barraProgreso");
+    progress.style.width = `${Math.min(total / MAX_TOTAL * 100, 100)}%`;
+    progress.parentElement.setAttribute("aria-valuenow", String(total));
+
+    const historyList = document.getElementById("historial");
+    historyList.replaceChildren();
+    actualizarResumenCombates();
+    if (!historial.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-history";
+        empty.innerHTML = '<i class="bi bi-journal-text"></i>Todavía no hay combates registrados.';
+        historyList.append(empty);
+        return;
+    }
+
+    historial.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-row";
+        const spriteWrap = crearIconoHistorial(item.pokemon);
+        const description = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "history-name";
+        name.textContent = item.pokemon;
+        const details = document.createElement("div");
+        details.className = "history-details";
+        const gains = statKeys.filter(stat => Number(item.nuevos?.[stat]) > 0).map(stat => `${statNames[stat]} +${item.nuevos[stat]}`);
+        details.textContent = gains.length ? gains.join(" · ") : "Sin EVs obtenidos";
+        description.append(name, details);
+        const count = document.createElement("span");
+        count.className = "history-count";
+        count.textContent = `×${item.cantidad}`;
+        row.append(spriteWrap, description, count);
+        historyList.append(row);
+    });
+}
+
+function celebrarLimite() {
+    const overlay = document.getElementById("celebracion");
+    document.getElementById("celebrationName").textContent = activePokemon;
+    overlay.hidden = false;
+    overlay.querySelectorAll(".sparkle").forEach(spark => spark.remove());
+    for (let index = 0; index < 18; index++) {
+        const spark = document.createElement("i");
+        spark.className = "bi bi-stars sparkle";
+        spark.style.left = `${8 + Math.random() * 84}%`;
+        spark.style.top = `${15 + Math.random() * 70}%`;
+        spark.style.setProperty("--spark-x", `${(Math.random() - 0.5) * 200}px`);
+        spark.style.setProperty("--spark-y", `${(Math.random() - 0.5) * 180}px`);
+        spark.style.animationDelay = `${Math.random() * 250}ms`;
+        overlay.append(spark);
+    }
+}
+
+function cerrarCelebracion() {
+    document.getElementById("celebracion").hidden = true;
+}
+
+function reiniciar() {
+    if (!activePokemon) {
+        mostrarToast("Crea un perfil antes de reiniciar el entrenamiento.");
+        return;
+    }
+    if (!confirm(`¿Seguro que quieres reiniciar los EVs y el historial de ${activePokemon}?`)) return;
+    evs = crearEVs();
+    historial = [];
+    guardar();
+    actualizar();
+    mostrarToast(`Se reinició el entrenamiento de ${activePokemon}.`);
+}
+
+function exportarRespaldo() {
+    guardar();
+    const file = new Blob([JSON.stringify(database, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `pokemon-evs-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    mostrarToast("Respaldo descargado.");
+}
+
+function abrirAlmacenHandles() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(HANDLE_DB_NAME, 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("handles");
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function guardarHandleBase(handle) {
+    const db = await abrirAlmacenHandles();
+    await new Promise((resolve, reject) => {
+        const transaction = db.transaction("handles", "readwrite");
+        transaction.objectStore("handles").put(handle, "project-folder");
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+    });
+    db.close();
+}
+
+async function leerHandleBase() {
+    const db = await abrirAlmacenHandles();
+    const handle = await new Promise((resolve, reject) => {
+        const request = db.transaction("handles", "readonly").objectStore("handles").get("project-folder");
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error);
+    });
+    db.close();
+    return handle;
+}
+
+function programarEscrituraBaseJSON() {
+    const snapshot = JSON.stringify(database, null, 2);
+    if (window.electronAPI?.isElectron) {
+        document.getElementById("estadoGuardado").textContent = "Guardando en la base de datos local...";
+        databaseWriteQueue = databaseWriteQueue.then(async () => {
+            await window.electronAPI.saveDatabase(snapshot);
+            document.getElementById("estadoGuardado").textContent = "Guardado en la base de datos local";
+        }).catch(error => {
+            document.getElementById("estadoGuardado").textContent = "No se pudo guardar la base de datos";
+            mostrarToast("No se pudo guardar el JSON de la aplicación.");
+            console.error("No se pudo escribir la base JSON", error);
+        });
+        return;
+    }
+    if (!databaseDirectoryHandle) return;
+    const directoryHandle = databaseDirectoryHandle;
+    databaseWriteQueue = databaseWriteQueue.then(async () => {
+        const fileHandle = await directoryHandle.getFileHandle(JSON_DATABASE_FILENAME, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(snapshot);
+        await writable.close();
+        document.getElementById("estadoGuardado").textContent = "Guardado en navegador y archivo JSON";
+    }).catch(error => {
+        document.getElementById("estadoGuardado").textContent = "JSON sin sincronizar; vuelve a abrir la base";
+        console.error("No se pudo escribir la base JSON", error);
+    });
+}
+
+function validarCarpetaProyecto(directoryHandle) {
+    if (directoryHandle.name === PROJECT_FOLDER_NAME) return true;
+    mostrarToast(`Selecciona la carpeta ${PROJECT_FOLDER_NAME}, donde está index.html.`);
+    return false;
+}
+
+async function abrirBaseJSON() {
+    if (!window.showDirectoryPicker) {
+        mostrarToast("Este navegador no permite guardar dentro de una carpeta. Usa una versión reciente de Edge o Chrome.");
+        return;
+    }
+    try {
+        const directoryHandle = await window.showDirectoryPicker({ id: "pokemon-ev-studio", mode: "readwrite" });
+        if (!validarCarpetaProyecto(directoryHandle)) return;
+        const permission = await directoryHandle.requestPermission({ mode: "readwrite" });
+        if (permission !== "granted") {
+            mostrarToast("No se concedió permiso de escritura para la carpeta.");
+            return;
+        }
+        let fileHandle;
+        try {
+            fileHandle = await directoryHandle.getFileHandle(JSON_DATABASE_FILENAME);
+        } catch (error) {
+            if (error.name === "NotFoundError") {
+                mostrarToast(`No existe ${JSON_DATABASE_FILENAME} en esa carpeta. Usa Crear base para inicializarlo.`);
+                return;
+            }
+            throw error;
+        }
+        const parsed = JSON.parse(await (await fileHandle.getFile()).text());
+        databaseDirectoryHandle = directoryHandle;
+        await guardarHandleBase(directoryHandle);
+        cargarBaseDatos(parsed);
+        await databaseWriteQueue;
+        mostrarToast(`Carpeta conectada. La base se guarda en ${JSON_DATABASE_FILENAME}.`);
+    } catch (error) {
+        if (error.name !== "AbortError") mostrarToast("No se pudo conectar la carpeta. Comprueba sus permisos y el JSON.");
+    }
+}
+
+async function crearBaseJSON() {
+    if (!window.showDirectoryPicker) {
+        mostrarToast("Este navegador no permite guardar dentro de una carpeta. Usa una versión reciente de Edge o Chrome.");
+        return;
+    }
+    try {
+        const directoryHandle = await window.showDirectoryPicker({ id: "pokemon-ev-studio", mode: "readwrite" });
+        if (!validarCarpetaProyecto(directoryHandle)) return;
+        const permission = await directoryHandle.requestPermission({ mode: "readwrite" });
+        if (permission !== "granted") {
+            mostrarToast("No se concedió permiso de escritura para la carpeta.");
+            return;
+        }
+        databaseDirectoryHandle = directoryHandle;
+        await guardarHandleBase(directoryHandle);
+        guardar();
+        await databaseWriteQueue;
+        mostrarToast(`${JSON_DATABASE_FILENAME} creado en la carpeta seleccionada y conectado.`);
+    } catch (error) {
+        if (error.name !== "AbortError") mostrarToast("No se pudo crear el archivo JSON.");
+    }
+}
+
+async function restaurarBaseJSON() {
+    if (window.electronAPI?.isElectron) return;
+    try {
+        const directoryHandle = await leerHandleBase();
+        if (!directoryHandle) return;
+        if (!validarCarpetaProyecto(directoryHandle)) return;
+        if (await directoryHandle.queryPermission({ mode: "readwrite" }) !== "granted") {
+            document.getElementById("estadoGuardado").textContent = "Conecta la carpeta de EV Studio para sincronizar";
+            return;
+        }
+        const fileHandle = await directoryHandle.getFileHandle(JSON_DATABASE_FILENAME);
+        const parsed = JSON.parse(await (await fileHandle.getFile()).text());
+        databaseDirectoryHandle = directoryHandle;
+        cargarBaseDatos(parsed);
+        document.getElementById("estadoGuardado").textContent = "Base JSON de la carpeta conectada";
+    } catch (error) {
+        document.getElementById("estadoGuardado").textContent = "No se pudo reconectar la carpeta; vuelve a conectarla";
+    }
+}
+
+async function importarRespaldo(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+        const data = JSON.parse(await file.text());
+        cargarBaseDatos(data);
+        if (database.estatusdb) cerrarModalInicio();
+        else mostrarModalInicio();
+        mostrarToast("Respaldo importado correctamente.");
+    } catch (error) {
+        mostrarToast("No se pudo importar: el archivo no parece un respaldo válido.");
+    } finally {
+        event.target.value = "";
+    }
+}
+
+function mostrarToast(message, variant = "dark") {
+    const toastElement = document.getElementById("appToast");
+    document.getElementById("toastMessage").textContent = message;
+    toastElement.classList.toggle("text-bg-danger", variant === "danger");
+    toastElement.classList.toggle("text-bg-dark", variant !== "danger");
+    if (window.bootstrap?.Toast) bootstrap.Toast.getOrCreateInstance(toastElement, { delay: 3500 }).show();
+    else console.info(message);
+}
+
+if (window.electronAPI?.isElectron) {
+    document.getElementById("browserConnectButton").hidden = true;
+    document.getElementById("browserCreateButton").hidden = true;
+}
+
+limpiarDatosHeredadosElectron();
+cargar();
+cargarCatalogo();
+restaurarBaseJSON();
+</script>
+</body>
+</html>

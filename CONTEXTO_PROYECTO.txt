@@ -1,0 +1,108 @@
+EV STUDIO - CONTEXTO DEL PROYECTO
+Ultima actualizacion: 2026-11-27
+
+PROPOSITO
+EV Studio ayuda a registrar y consultar EVs de Pokemon para la tercera generacion
+(juegos GBA). Tiene una aplicacion Electron de escritorio y una version web
+estatica independiente, preparada para GitHub Pages.
+
+ARCHIVOS PRINCIPALES
+- src/main.js: proceso principal Electron; carga y guarda la base JSON.
+- src/preload.js: API segura del renderer para cargar/guardar la base mediante IPC.
+- src/renderer/index.html: interfaz y logica de Electron; gran parte del JavaScript
+  esta incrustado en este HTML.
+- web/index.html: version estatica; tambien contiene su logica JavaScript.
+- web/assets/pokemon-data.js: catalogo utilizado por la version web.
+- db/pokemon-evs.json: base usada al ejecutar Electron en desarrollo y semilla que
+  electron-builder incluye en el paquete.
+- README.md y web/README.md: instrucciones, privacidad y reglas del proyecto.
+- .github/workflows/pages.yml: publica solamente la carpeta web en GitHub Pages.
+
+MANTENER LAS DOS VERSIONES
+La logica de EV, perfiles, vitaminas y sus limites esta duplicada en
+src/renderer/index.html y web/index.html. Al cambiar una regla de comportamiento,
+revisar ambas versiones y conservarlas consistentes, salvo que el usuario limite
+expresamente el cambio a una sola.
+
+BASE DE DATOS Y PRIVACIDAD
+Formato actual:
+{
+  "estatusdb": 0,
+  "activeProfile": null,
+  "profiles": {}
+}
+
+- estatusdb vale 1 si hay uno o mas perfiles y 0 si no hay perfiles.
+- Cada perfil se guarda bajo una clave normalizada y contiene name, evs e historial.
+- Las estadisticas internas son ps, ataque, defensa, ataqueesp, defensaesp y velocidad.
+- Al cargar una base, la interfaz no selecciona automaticamente el primer perfil.
+  El usuario debe elegirlo en el selector o escribir un Pokemon para crear/abrirlo.
+- Si no hay perfil activo, targetPokemon permanece vacio y no se pueden registrar EV.
+- Al borrar un perfil activo, no se activa otro automaticamente.
+- Electron pregunta si crear o cargar una base cuando estatusdb es 0. Si hay perfiles,
+  abre sin seleccionar uno.
+- La version web muestra su ventana inicial en cada visita, no guarda perfiles en
+  localStorage/IndexedDB y requiere importar/exportar archivos JSON manualmente.
+
+IMPORTANTE: db/pokemon-evs.json puede contener perfiles personales. Leerlo antes de
+editarlo o empaquetar; nunca borrarlo, vaciarlo ni reemplazarlo sin autorizacion
+explicita. El comando de empaquetado incluye ese archivo en la aplicacion. Si se
+necesita generar una compilacion, evitar incluir los datos personales: usar una
+semilla vacia temporal y restaurar el archivo original exactamente, o proponer
+una separacion permanente entre datos de desarrollo y semilla empaquetada. Verificar
+que el JSON original queda intacto despues de cualquier compilacion.
+
+UBICACION DE DATOS ELECTRON
+- Desarrollo (npm start): db/pokemon-evs.json dentro del proyecto.
+- Aplicacion empaquetada: db/pokemon-evs.json dentro de app.getPath("userData").
+- Consultar src/main.js para confirmar rutas antes de limpiar/migrar datos.
+- No borrar toda la carpeta userData, caches ni datos no relacionados.
+
+REGLAS DE EV IMPLEMENTADAS
+- Maximo real: 255 EV por estadistica y 510 EV totales por Pokemon.
+- Maximo util: 252 EV por estadistica; de 253 a 255 no se obtiene mejora adicional.
+- Al llegar a 255 se rechazan ganancias adicionales para esa estadistica; las otras
+  pueden seguir entrenandose mientras el total no exceda 510.
+- Las vitaminas aportan hasta 100 EV por estadistica (10 unidades de +10 desde cero).
+  Si la cantidad solicitada supera el margen hasta 100, se rechaza toda la operacion,
+  no se guarda EV ni entrada de historial parcial, y se muestra una alerta roja.
+- Al llegar a 510, Registrar EV queda deshabilitado y el registro tambien lo valida.
+
+GUARDADO Y FUNCIONAMIENTO SIN INTERNET
+- Electron guarda automaticamente mediante IPC/JSON.
+- La web solo conserva datos en memoria mientras la pestaña esta abierta. Guardar
+  base descarga un JSON; cargar base lo importa. La descarga funciona sin internet
+  mientras la pagina ya esta cargada.
+- La primera carga desde GitHub Pages necesita internet. Iconos de Bootstrap Icons
+  y sprites/imagenes de WikiDex son recursos externos y pueden faltar sin red.
+- No habilitar almacenamiento automatico del navegador para la version web sin
+  consultar al usuario; la privacidad de la web depende de exportar/importar JSON.
+
+DESARROLLO Y VALIDACION
+- npm start: ejecutar Electron en desarrollo.
+- npm run dist:win: compilar el instalador Windows en release/.
+- package.json no define actualmente una suite de tests automatizados.
+- Para cambios en HTML, validar sintaxis del JavaScript incrustado y probar el flujo
+  relevante en navegador; para Electron, ejecutar tambien npm run dist:win.
+- Comprobar especialmente que la base del usuario no se modifica durante pruebas.
+
+PREFERENCIAS DEL USUARIO
+- El usuario prefiere cambios precisos, sin modificar el codigo o los datos fuera
+  del alcance pedido.
+- Antes de limpiar/resetear una base JSON, pedir autorizacion y conservar respaldo.
+- Probar en la interfaz real cuando sea posible; explicar brevemente que se cambio
+  y que se verifico.
+- No asumir que una seleccion de perfil, un valor EV o un historial esta mal sin
+  comparar los datos persistidos y la logica que los genera.
+
+CAMBIOS RECIENTES A TENER PRESENTES
+- Se agrego estatusdb y una ventana inicial de Electron para bases vacias.
+- Web mantiene su propia ventana inicial en cada visita y no persiste datos localmente.
+- Se rechazo el registro de vitaminas por encima del limite de 100 EV por estadistica,
+  con aviso rojo; se probo Calcio x20 rechazado y Calcio x10 aceptado.
+- La seleccion automatica del primer perfil se retiro en Electron y web. La lista
+  muestra "Selecciona un perfil"; el campo targetPokemon queda vacio hasta elegir
+  uno, pero sigue permitiendo escribir para crear otro.
+- El borrado de un perfil activo deja la interfaz sin perfil seleccionado.
+- El usuario solicito esta nota como contexto para futuras tareas; leerla junto con
+  README.md y revisar el estado real de los archivos antes de hacer cambios.

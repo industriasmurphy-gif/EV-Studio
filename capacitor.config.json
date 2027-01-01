@@ -1,0 +1,9 @@
+{
+  "appId": "local.evstudio.pokemon",
+  "appName": "EV Studio",
+  "webDir": "web",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,1663 @@
+{
+  "estatusdb": 1,
+  "activeProfile": "vaporeon",
+  "profiles": {
+    "vaporeon": {
+      "name": "Vaporeon",
+      "evs": {
+        "ps": 100,
+        "ataque": 0,
+        "defensa": 0,
+        "ataqueesp": 253,
+        "defensaesp": 0,
+        "velocidad": 0
+      },
+      "historial": [
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 2,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Gastly",
+          "cantidad": 1,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 1,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Haunter",
+          "cantidad": 4,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 8,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Más PS",
+          "cantidad": 10,
+          "nuevos": {
+            "ps": 100,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 0,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        },
+        {
+          "pokemon": "Calcio",
+          "cantidad": 10,
+          "nuevos": {
+            "ps": 0,
+            "ataque": 0,
+            "defensa": 0,
+            "ataqueesp": 100,
+            "defensaesp": 0,
+            "velocidad": 0
+          }
+        }
+      ]
+    }
+  }
+}
