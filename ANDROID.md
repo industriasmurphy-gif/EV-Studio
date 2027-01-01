@@ -4,7 +4,7 @@ La aplicación Android usa Capacitor y reutiliza la versión web de `web/`.
 
 ## Requisitos
 
-- Node.js 20 o superior.
+- Node.js 24 o superior.
 - Android Studio con Android SDK.
 - JDK 21 recomendado para la versión de Gradle incluida.
 
